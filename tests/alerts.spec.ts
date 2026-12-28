@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, beforeAll, afterAll, describe, expect, it, vi } from 'vitest'
 import { mount, enableAutoUnmount, flushPromises } from '@vue/test-utils'
-import { SwarmUI } from '../src'
+import { AppSelect, AppTabs, SwarmUI } from '../src'
 import AlertsPage from '../examples/alerts/AlertsPage.vue'
 import { sampleAlerts, selectAlerts } from '../examples/alerts/records'
 import ru from '../examples/alerts/ru.json'
@@ -90,5 +90,56 @@ describe('Alerts example', () => {
       expect(document.querySelector('[role="dialog"]')).toBeNull()
       expect(document.activeElement).toBe(link)
     })
+  })
+})
+
+describe('Filter controls', () => {
+  it('can reset a selection when a search has no matches', async () => {
+    const view = mount(AppSelect, {
+      attachTo: document.body,
+      global: { plugins: [SwarmUI] },
+      props: {
+        modelValue: 'worker',
+        label: 'Resource',
+        options: [{ value: 'worker', label: 'Worker' }],
+        resetOption: { value: '', label: 'All resources' },
+        searchable: true,
+        searchLabel: 'Search resources',
+        emptyMessage: 'No matches',
+      },
+    })
+    await view.get('[role="combobox"]').trigger('click')
+    const input = document.querySelector<HTMLInputElement>('[role="searchbox"]')!
+    input.value = 'missing'
+    input.dispatchEvent(new Event('input', { bubbles: true }))
+    await flushPromises()
+    expect(document.body.textContent).toContain('No matches')
+    const options = document.querySelectorAll<HTMLElement>('[role="option"]')
+    expect([...options].map((option) => option.textContent)).toEqual(['All resources'])
+    options[0].dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+    await flushPromises()
+    expect(view.emitted('update:modelValue')).toEqual([['']])
+  })
+
+  it('keeps unsaved input when navigating between persistent panels by keyboard', async () => {
+    const view = mount(AppTabs, {
+      attachTo: document.body,
+      global: { plugins: [SwarmUI] },
+      props: {
+        modelValue: 'alerts',
+        label: 'Activity',
+        tabs: [{ value: 'alerts', label: 'Alerts' }, { value: 'events', label: 'Events' }],
+        keepMounted: true,
+        'onUpdate:modelValue': (value: string) => view.setProps({ modelValue: value }),
+      },
+      slots: { default: '<input />' },
+    })
+    const [first, second] = view.findAll('[role="tab"]')
+    await view.get('input').setValue('payments')
+    await first.trigger('keydown', { code: 'ArrowRight' })
+    expect(second.attributes('aria-selected')).toBe('true')
+    await second.trigger('keydown', { code: 'ArrowLeft' })
+    expect(first.attributes('aria-selected')).toBe('true')
+    expect(view.get('input').element.value).toBe('payments')
   })
 })

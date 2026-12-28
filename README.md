@@ -32,7 +32,24 @@ npm pack
 - `npm pack` produces an installable local tarball. Publication is disabled for this prototype.
 - The demo uses locally bundled Inter fonts and Lucide icons. Attribution is in `public/THIRD_PARTY_NOTICES.txt`.
 
-## Use the library
+## Use a pinned source revision
+
+For Vue applications that compile single-file components with Vite, install a GitHub archive by full commit SHA.
+Commit the resulting lockfile. No release or local checkout of the library is required.
+
+```sh
+npm install "https://codeload.github.com/swarm-deploy/uikit/tar.gz/$UIKIT_COMMIT"
+```
+
+```ts
+import { SwarmUI } from '@swarm-deploy/uikit/source/plugin'
+import { AppSelect, AppTable } from '@swarm-deploy/uikit/source'
+```
+
+Register the plugin once with `app.use(SwarmUI)`. The source plugin imports the base stylesheet.
+Keep the source package out of Vite dependency pre-bundling and inline it in Vitest so the Vue plugin compiles its components.
+
+## Use the built library
 
 Install the packed tarball in a Vue 3.5 application and register the theme once.
 

@@ -5,14 +5,21 @@
   "description": "Vue 3 controls and PrimeVue theme for Swarm Deploy",
   "type": "module",
   "files": [
-    "dist"
+    "dist",
+    "src"
   ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./style.css": "./dist/style.css"
+    "./style.css": "./dist/style.css",
+    "./plugin": {
+      "types": "./dist/plugin.d.ts",
+      "import": "./dist/plugin.js"
+    },
+    "./source": "./src/index.ts",
+    "./source/plugin": "./src/plugin.ts"
   },
   "sideEffects": [
     "**/*.css"
