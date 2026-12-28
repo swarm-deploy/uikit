@@ -77,3 +77,27 @@ Use `data-theme="light"` or `data-theme="dark"` on the document root so that por
 - `AppDialog` renders a standalone PrimeVue dialog. `AppModal` and `AppDrawer` share a focus stack for nested overlays. Provide a localized `close-label` and link the heading via `labelledby`. `useTopDialog()` reports the active entry for host context.
 
 Keep domain statuses, service operations, translations and navigation in the host application.
+
+## Copy, hints and gestures
+
+- Pass localized `label` and `copied-label` to `AppCopyButton`. Set `show-label` for a text button. A null value disables copying. An empty string is valid. Custom actions can await the boolean result of `copyText(value)`.
+- `AppTooltip` renders its trigger directly. Pass a localized `text`, use `as="button"` with `type="button"` for actions or add `tabindex="0"` for a focusable label. Use `placement="top"` to prefer the upper edge.
+- Use `AppInfoPopover` for help that stays open after a click. Supply `id`, `label` and the help text in the default slot. In dialogs that manage Escape, set `:handle-escape="false"`, track `open-change` and call `close()` before dismissing the dialog.
+- Give `AppNotice` a `role` and optional localized `close-label`. Handle `close` in the host. A `floating` notice uses the document body and respects `--sd-mobile-navigation-height`.
+- Call `useLongPress(openById)` once per list and apply `v-bind="bindLongPress(item.id)"` to each touch target. Keep a keyboard-accessible action available. Pass `opened-by-hold` to the drawer when the gesture opens it.
+
+## Display code
+
+```vue
+<AppCodeBlock
+  :code="source"
+  language="yaml"
+  line-numbers
+  wrap
+  copyable
+  :copy-label="t('copy')"
+  :copied-label="t('copied')"
+/>
+```
+
+Choose `yaml`, `json` or plain `text` (default). The copy action needs both localized labels and copies the original string. Omit `wrap` to scroll long lines horizontally. Keep editable inputs and any masking of sensitive data in the host.
