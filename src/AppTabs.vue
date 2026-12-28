@@ -5,10 +5,10 @@ import TabList from 'primevue/tablist'
 import TabPanel from 'primevue/tabpanel'
 import TabPanels from 'primevue/tabpanels'
 const model = defineModel<string>({ required: true })
-defineProps<{ label: string; tabs: { value: string; label: string }[] }>()
+defineProps<{ label: string; tabs: { value: string; label: string }[]; keepMounted?: boolean }>()
 </script>
 <template>
-  <Tabs v-model:value="model" class="sd-tabs">
+  <Tabs v-model:value="model" class="sd-tabs" select-on-focus :lazy="!keepMounted">
     <TabList :pt="{ tabList: { 'aria-label': label } }">
       <Tab v-for="tab in tabs" :key="tab.value" :value="tab.value">
         <slot name="label" :tab="tab">{{ tab.label }}</slot>
@@ -16,7 +16,7 @@ defineProps<{ label: string; tabs: { value: string; label: string }[] }>()
     </TabList>
     <TabPanels>
       <TabPanel v-for="tab in tabs" :key="tab.value" :value="tab.value">
-        <slot v-if="tab.value === model" :tab="tab" />
+        <slot :tab="tab" />
       </TabPanel>
     </TabPanels>
   </Tabs>
@@ -27,10 +27,10 @@ defineProps<{ label: string; tabs: { value: string; label: string }[] }>()
   --p-tabs-tabpanel-background: transparent;
   --p-tabs-tablist-border-color: var(--sd-line);
   --p-tabs-tab-border-color: transparent;
-  --p-tabs-tab-active-color: var(--sd-link);
+  --p-tabs-tab-active-color: var(--sd-tab-active);
   --p-tabs-tab-color: var(--sd-muted);
-  --p-tabs-tab-active-border-color: var(--sd-accent);
-  --p-tabs-active-bar-background: var(--sd-accent);
+  --p-tabs-tab-active-border-color: var(--sd-tab-indicator);
+  --p-tabs-active-bar-background: var(--sd-tab-indicator);
   --p-tabs-active-bar-height: 2px;
   --p-tabs-tabpanel-padding: 1.125rem 0 0;
   --p-tabs-tab-padding: 0.8rem 0.9rem;
@@ -49,7 +49,7 @@ defineProps<{ label: string; tabs: { value: string; label: string }[] }>()
   color: var(--sd-text);
 }
 .sd-tabs :deep([role='tab'][aria-selected='true']) {
-  color: var(--sd-link);
+  color: var(--sd-tab-active);
 }
 .sd-tabs :deep([role='tablist']) {
   background: transparent;

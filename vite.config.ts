@@ -8,7 +8,7 @@ export default defineConfig(({ mode }) => ({
     mode === 'lib'
       ? {
           copyPublicDir: false,
-          lib: { entry: 'src/index.ts', formats: ['es'], fileName: 'index', cssFileName: 'style' },
+          lib: { entry: { index: 'src/index.ts', plugin: 'src/plugin.ts' }, formats: ['es'], cssFileName: 'style' },
           rolldownOptions: { external: [/^vue$/, /^primevue\//, /^@primeuix\//] },
         }
       : { outDir: 'demo-dist' },

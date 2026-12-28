@@ -1,38 +1,55 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue'
 import Select from 'primevue/select'
-defineProps<{
-  options: { value: string; label: string }[]
+
+type Option = { value: string; label: string }
+
+const props = defineProps<{
+  options: Option[]
   label: string
-  placeholder: string
+  placeholder?: string
+  resetOption?: Option
   searchable?: boolean
   searchLabel?: string
   emptyMessage?: string
 }>()
 const model = defineModel<string>({ required: true })
+const search = ref('')
+// The reset action stays keyboard-selectable even when no resources match.
+const choices = computed(() => props.resetOption
+  ? [{ ...props.resetOption, resetSearch: search.value }, ...props.options]
+  : props.options)
+const selected = computed(() => choices.value.find((option) => option.value === model.value))
 </script>
 <template>
   <Select
     v-model="model"
-    :options="options"
+    :options="choices"
     option-label="label"
     option-value="value"
     :aria-label="label"
     :placeholder="placeholder"
     :filter="searchable"
+    :filter-fields="['label', 'resetSearch']"
     :filter-placeholder="searchLabel"
     :pt="{ pcFilter: { root: { 'aria-label': searchLabel } } }"
     :empty-filter-message="emptyMessage"
+    :empty-message="emptyMessage"
     class="sd-select"
-    :class="{ chosen: model }"
+    :class="{ chosen: model !== (resetOption?.value ?? '') }"
     overlay-class="sd-popup"
     reset-filter-on-hide
+    @filter="search = $event.value"
+    @before-hide="search = ''"
   >
     <template #value>
-      <span class="value"
-        ><slot name="icon" /><span>{{
-          options.find((o) => o.value === model)?.label ?? placeholder
-        }}</span></span
-      >
+      <span class="value">
+        <slot name="icon" />
+        <span :title="selected?.label">{{ selected?.label ?? (model || placeholder) }}</span>
+      </span>
+    </template>
+    <template v-if="resetOption && searchable && emptyMessage" #footer="{ options: visible }">
+      <div v-if="visible.length === 1" class="no-matches" role="status">{{ emptyMessage }}</div>
     </template>
   </Select>
 </template>
@@ -54,7 +71,12 @@ const model = defineModel<string>({ required: true })
 .sd-select.chosen {
   border-color: var(--sd-focus);
 }
+.no-matches {
+  padding: 0.6rem 0.75rem;
+  color: var(--sd-muted);
+}
 .value {
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 0.62rem;

@@ -4,6 +4,7 @@ defineProps<{ label: string }>()
 <template>
   <div class="sd-table">
     <table :aria-label="label">
+      <slot name="colgroup" />
       <thead>
         <slot name="head" />
       </thead>
