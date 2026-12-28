@@ -79,6 +79,9 @@ i {
   --tone: var(--sd-muted);
 }
 .app-status-badge.filled {
+  padding: 2px 8px;
+  font-weight: 550;
+  line-height: 1.25;
   background: color-mix(in srgb, var(--tone) 9%, transparent);
 }
 .app-status-badge i {

@@ -67,8 +67,9 @@ describe('Alerts example', () => {
     follow.click()
     await flushPromises()
     expect(location.hash).toBe('')
-    expect(view.text()).toContain('payments_api')
-    expect(view.text()).not.toContain('worker-03')
+    const events = view.get('.timeline')
+    expect(events.text()).toContain('payments_api')
+    expect(events.text()).not.toContain('worker-03')
   })
   it('starts on the dialog title and restores the trigger on Escape', async () => {
     const view = mount(AlertsPage, {
@@ -108,16 +109,18 @@ describe('Filter controls', () => {
         emptyMessage: 'No matches',
       },
     })
-    await view.get('[role="combobox"]').trigger('click')
-    const input = document.querySelector<HTMLInputElement>('[role="searchbox"]')!
-    input.value = 'missing'
-    input.dispatchEvent(new Event('input', { bubbles: true }))
-    await flushPromises()
-    expect(document.body.textContent).toContain('No matches')
-    const options = document.querySelectorAll<HTMLElement>('[role="option"]')
-    expect([...options].map((option) => option.textContent)).toEqual(['All resources'])
-    options[0].dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
-    await flushPromises()
+    const trigger = view.get('summary')
+    trigger.element.focus()
+    await trigger.trigger('click')
+    const input = view.get('input[aria-label="Search resources"]')
+    await vi.waitFor(() => expect(document.activeElement).toBe(input.element))
+    await input.setValue('missing')
+    expect(view.get('[role="status"]').text()).toBe('No matches')
+    expect(view.findAll('button').map((button) => button.text())).toEqual(['All resources'])
+    await input.trigger('keydown', { key: 'ArrowDown' })
+    expect(document.activeElement).toBe(view.get('button').element)
+    await view.get('button').trigger('click')
+    expect(document.activeElement).toBe(trigger.element)
     expect(view.emitted('update:modelValue')).toEqual([['']])
   })
 

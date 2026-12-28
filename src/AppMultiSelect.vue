@@ -67,7 +67,7 @@ const summary = computed(() => {
   const labels = selectedValues.value.map((value) =>
     props.resetOption?.value === value
       ? props.resetOption.label
-      : (props.options.find((option) => option.value === value)?.label ?? value),
+      : (props.options.find((option) => option.value === value)?.label ?? (value === '' ? props.placeholder : value)),
   )
   return new Intl.ListFormat(props.locale, { style: 'short', type: 'unit' }).format(labels.map(String))
 })
@@ -101,11 +101,11 @@ function handleKeydown(event: KeyboardEvent): void {
     return
   }
   const { key } = event
-  if (props.multiple || !root.value || event.target === searchInput.value) return
+  if (!root.value || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
   if (key !== 'ArrowDown' && key !== 'ArrowUp' && key !== 'Home' && key !== 'End') return
-  if (!root.value.open && (key === 'Home' || key === 'End')) return
+  if ((key === 'Home' || key === 'End') && (!root.value.open || event.target === searchInput.value)) return
 
-  const options = [...root.value.querySelectorAll<HTMLButtonElement>('button.app-select-option')]
+  const options = [...root.value.querySelectorAll<HTMLElement>('button.app-select-option, .app-select-option input')]
   const current = options.findIndex((option) => option === event.target)
   const last = options.length - 1
   let next: number
@@ -134,7 +134,7 @@ function handleToggle(): void {
     search.value = ''
     return
   }
-  if (props.searchable && (props.multiple || document.activeElement === trigger.value)) {
+  if (props.searchable && !root.value.querySelector('.app-select-option:focus-within')) {
     void nextTick(() => {
       if (root.value?.open) searchInput.value?.focus()
     })
@@ -257,12 +257,12 @@ onBeforeUnmount(() => document.removeEventListener('click', handleDocumentClick)
   width: 100%;
   height: var(--app-select-height, var(--sd-h));
   border: 1px solid var(--sd-border);
-  border-radius: 7px;
+  border-radius: var(--sd-radius);
   background: var(--sd-field);
   color: var(--sd-text);
   padding: 7px 10px;
   font: inherit;
-  font-size: 0.83rem;
+  font-size: 0.875rem;
   cursor: pointer;
   list-style: none;
 }
@@ -414,6 +414,7 @@ button.app-select-option {
 }
 
 @media (max-width: 720px) {
+  .app-select-menu,
   .app-select--descriptive .app-select-menu {
     width: 100%;
     max-width: 100%;
