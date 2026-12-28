@@ -595,10 +595,6 @@ time,
     grid-template-columns: 1fr;
     grid-auto-flow: row;
   }
-  .content .records {
-    border: 0;
-    background: transparent;
-  }
   .records :is(table, tbody) {
     display: block;
     width: 100%;
@@ -609,9 +605,6 @@ time,
   .records .date-row {
     display: block;
     text-align: left;
-  }
-  .records .date-row {
-    background: var(--sd-bg);
   }
   .records .date-row th {
     display: block;
@@ -628,22 +621,10 @@ time,
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas: 'summary state' 'resource updated';
-    padding: 0.875rem 0.8rem;
+    padding: 0.875rem 0;
     gap: 0.55rem 0.5rem;
     align-items: start;
-    background: var(--sd-panel);
-    border: 1px solid var(--sd-line);
-    border-bottom: 0;
-  }
-  .records .date-row + .record {
-    border-radius: 9px 9px 0 0;
-  }
-  .records .record:is(:last-child, :has(+ .date-row)) {
-    border-bottom: 1px solid var(--sd-line);
-    border-radius: 0 0 9px 9px;
-  }
-  .records .date-row + .record:is(:last-child, :has(+ .date-row)) {
-    border-radius: 9px;
+    border-top: 1px solid var(--sd-line);
   }
   .records .record td {
     border: none;
@@ -705,7 +686,7 @@ time,
   .record .options {
     position: absolute;
     bottom: 0.45rem;
-    right: 0.3rem;
+    right: 0;
   }
   .compact .records .record {
     padding-block: 0.58rem;

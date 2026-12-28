@@ -70,4 +70,25 @@ describe('Alerts example', () => {
     expect(view.text()).toContain('payments_api')
     expect(view.text()).not.toContain('worker-03')
   })
+  it('starts on the dialog title and restores the trigger on Escape', async () => {
+    const view = mount(AlertsPage, {
+      attachTo: document.body,
+      global: { plugins: [SwarmUI], stubs: { transition: false } },
+    })
+    const trigger = view.get('tbody a')
+    const link = trigger.element as HTMLAnchorElement
+    link.focus()
+    await trigger.trigger('click')
+    await vi.waitFor(() => {
+      const dialog = document.querySelector('[role="dialog"]')!
+      const title = document.getElementById(dialog.getAttribute('aria-labelledby')!)
+      expect(title?.textContent).toBe(ru.details)
+      expect(document.activeElement).toBe(title)
+    })
+    document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }))
+    await vi.waitFor(() => {
+      expect(document.querySelector('[role="dialog"]')).toBeNull()
+      expect(document.activeElement).toBe(link)
+    })
+  })
 })
