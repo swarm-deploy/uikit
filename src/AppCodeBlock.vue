@@ -98,14 +98,19 @@ pre {
   counter-increment: line;
   content: counter(line);
 }
+.sd-code-block:has(> .app-copy-button) {
+  display: flex;
+  gap: 4px;
+  overflow: visible;
+}
 .app-copy-button + pre {
-  padding-inline-end: 32px;
+  flex: 1;
+  max-height: inherit;
+  overflow: auto;
 }
 .app-copy-button {
-  float: right;
-  position: sticky;
-  top: 0;
-  right: 0;
+  order: 1;
+  align-self: flex-start;
   background: var(--sd-panel);
 }
 .sd-syn-cmnt {
