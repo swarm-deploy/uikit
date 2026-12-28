@@ -1,0 +1,73 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, beforeAll, afterAll, describe, expect, it, vi } from 'vitest'
+import { mount, enableAutoUnmount, flushPromises } from '@vue/test-utils'
+import { SwarmUI } from '../src'
+import AlertsPage from '../examples/alerts/AlertsPage.vue'
+import { sampleAlerts, selectAlerts } from '../examples/alerts/records'
+import ru from '../examples/alerts/ru.json'
+
+enableAutoUnmount(afterEach)
+beforeAll(() => {
+  vi.stubGlobal('matchMedia', () => ({
+    matches: false,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+  }))
+  vi.stubGlobal(
+    'ResizeObserver',
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  )
+})
+beforeEach(() => {
+  window.history.replaceState(null, '', '/')
+})
+afterAll(() => {
+  vi.unstubAllGlobals()
+})
+const render = () => mount(AlertsPage, { attachTo: document.body, global: { plugins: [SwarmUI] } })
+describe('Alerts example', () => {
+  it('combines status, type and resource with localized free text and keeps input order', () => {
+    const data = sampleAlerts(Date.now())
+    const query = { text: 'УЗЕЛ', kind: 'node_disconnected', resource: 'worker-03', status: '' }
+    const ordered = selectAlerts(data, query, ru.types, 'ru', false)
+    expect(ordered.map((row) => row.status)).toEqual(['resolved', 'open'])
+    expect(data[0].status).toBe('open')
+    expect(selectAlerts(data, { ...query, status: 'open' }, ru.types, 'ru', false)).toEqual([ordered[1]])
+    expect(selectAlerts(data, { ...query, kind: 'sync_failed' }, ru.types, 'ru', false)).toHaveLength(0)
+  })
+  it('resets the page after searching from the second page and supports clearing no results', async () => {
+    const view = render()
+    await view.get('button[aria-label="Далее"]').trigger('click')
+    expect(view.text()).toContain('analytics_background-processing-worker-eu-west-01')
+    const search = view.get('input[type="search"]')
+    await search.setValue('worker-03')
+    expect(view.findAll('tbody a')).toHaveLength(2)
+    await search.setValue('nothing matches this')
+    expect(view.text()).toContain(ru.empty)
+    await view
+      .findAll('button')
+      .find((b) => b.text() === ru.clear)!
+      .trigger('click')
+    expect(view.text()).toContain('payments_api')
+  })
+  it('opens the chosen alert and shows related events only for its resource', async () => {
+    const view = render()
+    await view.findAll('tbody a')[1].trigger('click')
+    await flushPromises()
+    expect(location.hash).toBe('#alert_id=1077')
+    const dialog = document.querySelector('[role="dialog"]')!
+    expect(dialog.textContent).toContain('payments_api')
+    const follow = Array.from(dialog.querySelectorAll('button')).find((b) => b.textContent === ru.follow)!
+    follow.click()
+    await flushPromises()
+    expect(location.hash).toBe('')
+    expect(view.text()).toContain('payments_api')
+    expect(view.text()).not.toContain('worker-03')
+  })
+})

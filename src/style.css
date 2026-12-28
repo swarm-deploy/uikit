@@ -1,0 +1,98 @@
+:root {
+  --sd-h: 2.375rem;
+  --sd-compact: 2rem;
+  --sd-radius: 7px;
+  --sd-gap: 0.75rem;
+  --sd-bg: #f5f6f9;
+  --sd-shell: #fff;
+  --sd-panel: #fff;
+  --sd-field: #fff;
+  --sd-control: #f7f8fa;
+  --sd-raised: #fff;
+  --sd-subtle: #f7f8fb;
+  --sd-hover: #eff3f9;
+  --sd-text: #172033;
+  --sd-secondary: #455369;
+  --sd-muted: #637087;
+  --sd-line: #e2e6ee;
+  --sd-border: #ced5df;
+  --sd-border-hover: #99a8c0;
+  --sd-accent: #2563eb;
+  --sd-focus: #2563eb;
+  --sd-link: #245cbe;
+  --sd-selected: #e9f1ff;
+  --sd-warning: #975800;
+  --sd-warning-fill: #fff6db;
+  --sd-warning-dot: #da9000;
+  --sd-neutral: #526179;
+  --sd-neutral-fill: #eff2f7;
+  --sd-neutral-dot: #7a8aa0;
+  --sd-success: #13834b;
+  --sd-error: #bb3038;
+}
+[data-theme='dark'] {
+  --sd-bg: #18181b;
+  --sd-shell: #141416;
+  --sd-panel: #1e1e22;
+  --sd-field: #141417;
+  --sd-control: #26262b;
+  --sd-raised: #242429;
+  --sd-subtle: #232328;
+  --sd-hover: #292a31;
+  --sd-text: #f4f4f5;
+  --sd-secondary: #c5c6cf;
+  --sd-muted: #a1a1ad;
+  --sd-line: #313137;
+  --sd-border: #3c3d46;
+  --sd-border-hover: #60616b;
+  --sd-accent: #3b82f6;
+  --sd-focus: #60a5fa;
+  --sd-link: #79b4ff;
+  --sd-selected: #1b2b45;
+  --sd-warning: #f9c455;
+  --sd-warning-fill: #332c1e;
+  --sd-warning-dot: #fbbf24;
+  --sd-neutral: #b6bdc9;
+  --sd-neutral-fill: #292b31;
+  --sd-neutral-dot: #9099a9;
+  --sd-success: #4ade80;
+  --sd-error: #fa8282;
+}
+.sd-focus:focus-visible {
+  outline: 2px solid var(--sd-focus);
+  outline-offset: 2px;
+}
+.sd-popup {
+  font-family: inherit;
+  font-size: 0.875rem;
+  max-width: calc(100vw - 1.5rem);
+}
+.sd-popup [role='option'] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sd-popup [role='menuitem'] svg {
+  width: 1rem;
+  height: 1rem;
+}
+.sd-popup input {
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+}
+@media (pointer: coarse) {
+  .sd-popup input {
+    font-size: 1rem;
+  }
+}
+.sd-dialog .p-dialog-close-button {
+  width: 2rem;
+  height: 2rem;
+  color: var(--sd-muted);
+  background: transparent;
+  border: 0;
+}
+.sd-dialog .p-dialog-close-button:hover {
+  color: var(--sd-text);
+  background: var(--sd-hover);
+}
