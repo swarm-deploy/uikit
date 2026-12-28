@@ -71,23 +71,9 @@
   font-size: 0.875rem;
   max-width: calc(100vw - 1.5rem);
 }
-.sd-popup [role='option'] {
-  white-space: normal;
-  overflow-wrap: anywhere;
-}
 .sd-popup [role='menuitem'] svg {
   width: 1rem;
   height: 1rem;
-}
-.sd-popup input {
-  font: inherit;
-  min-width: 0;
-  width: 100%;
-}
-@media (pointer: coarse) {
-  .sd-popup input {
-    font-size: 1rem;
-  }
 }
 .sd-dialog .p-dialog-close-button {
   width: 2rem;

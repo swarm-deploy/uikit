@@ -56,7 +56,6 @@ export const swarmPreset: ReturnType<typeof definePreset> = definePreset(Aura, {
     colorScheme: { light: scheme, dark: scheme },
   },
   components: {
-    select: { dropdown: { width: '2.25rem' }, option: { padding: '0.6rem 0.75rem' } },
     dialog: { root: { borderRadius: '12px' } },
   },
 })

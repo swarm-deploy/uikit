@@ -65,6 +65,15 @@ createApp(App).use(SwarmUI).mount('#app')
 
 Use `data-theme="light"` or `data-theme="dark"` on the document root so that portalled menus and dialogs inherit the same colors. PrimeVue, its theme preset and styles are configured by the plugin. The host can also use the exported `swarmPreset` when registering PrimeVue separately.
 
-The public controls are `AppButton`, `AppSearch`, `AppSelect`, `AppStatusBadge`, `AppTabs`, `AppMenu`, `AppDialog` and `AppTable`. The select currently handles single string values. The table provides semantic HTML and slots. Grouping by date and choosing which fields to keep on narrow screens belong to the example. Domain statuses, translations, fixtures, navigation and CSV generation stay out of the kit.
+## Choose a component
 
-This is an experimental component API. Integration with the main Swarm Deploy frontend requires checking its existing global button styles, multi-select behavior, focus handling and i18n.
+- Use `AppTable` for semantic tables. Supply its accessible `label`, the optional `colgroup` and `head` slots, and the body rows. Use `compact` for dense tables, `fixed` for fixed column widths and `summary` for key/value rows. Put `AppTableSort` inside a header row and handle its `sort` event in the view. The host chooses how to group data and which cells to combine on narrow screens.
+- Pass localized text or a slot to `AppTableEmpty`. Bind `AppPagination` to the current page label, localized button labels, loading state and available directions. Handle `previous` and `next` in the host, which owns requests, retries and cursors.
+- Use `AppFilterPanel` for a responsive filter row. Supply `panel-id`, `columns` and a localized `toggle-label`. The `before` and `after` slots remain visible when filters collapse.
+- Use `AppSearch` for free text and `AppSelect` for a single string value. `AppMultiSelect` accepts an array of string or number keys. Each option can have a description and a separate `searchText`. Pass `clear-label` to clear the selection and `selection-label` for a translated summary. Use `:multiple="false"` for a scalar choice that must stay inside a dialog's focus order. Both controls use the same menu. Arrow keys move from search to the choices. Escape closes the menu and restores focus. A scalar `reset-option` stays available during search.
+- Use `AppTabs` when the kit owns the panels. Set `keep-mounted` to preserve panel state. Use `AppTabList` with `id` and `panelId` when the application renders its own panels.
+- `AppCard` and `AppPanel` provide layout slots. `AppStatusBadge` accepts a presentation variant. Use `compact` for outlined badges and combine it with `filled` for consistent status and severity labels in dense tables. Pass an optional link component to `AppButton` through `as` to keep routing in the application.
+- Use `AppMenu` for a list of commands or `AppActionMenu` for slotted actions. Call the slot's `close()` before opening a dialog so the trigger can receive focus on return.
+- `AppDialog` renders a standalone PrimeVue dialog. `AppModal` and `AppDrawer` share a focus stack for nested overlays. Provide a localized `close-label` and link the heading via `labelledby`. `useTopDialog()` reports the active entry for host context.
+
+Keep domain statuses, service operations, translations and navigation in the host application.
