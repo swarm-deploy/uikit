@@ -36,7 +36,7 @@ defineExpose({ focus: () => field.value?.$el.focus() })
   min-width: 0;
   height: var(--sd-h);
 }
-.sd-search input::placeholder {
+.sd-search input:placeholder-shown {
   text-overflow: ellipsis;
 }
 .sd-search.has-icon input {
