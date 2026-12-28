@@ -86,3 +86,27 @@
   color: var(--sd-text);
   background: var(--sd-hover);
 }
+
+.long-press-target {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body .long-press-target.long-press-active {
+  background: var(--sd-hover-strong, var(--sd-hover));
+}
+
+:root {
+  --sd-syntax-comment: #627186;
+  --sd-syntax-string: #117451;
+  --sd-syntax-number: #964900;
+  --sd-syntax-variable: #275baf;
+}
+
+[data-theme='dark'] {
+  --sd-syntax-comment: #a1a1ad;
+  --sd-syntax-string: #84d9ae;
+  --sd-syntax-number: #fbbf77;
+  --sd-syntax-variable: #93c5fd;
+}
