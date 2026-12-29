@@ -7,9 +7,11 @@ Vue 3.5 components, TypeScript declarations and a PrimeVue 4 preset based on Aur
 Install the `.tgz` asset from [GitHub Releases](https://github.com/swarm-deploy/uikit/releases) in a Vue 3.5 application and commit the lockfile.
 
 ```sh
-npm install https://github.com/swarm-deploy/uikit/releases/download/v0.1.0/swarm-deploy-uikit-0.1.0.tgz
+npm install https://github.com/swarm-deploy/uikit/releases/download/v0.1.1/swarm-deploy-uikit-0.1.1.tgz
 ```
 
+The release archive contains the compiled library, CSS and TypeScript declarations.
+Import components from `@swarm-deploy/uikit`. The plugin is also available separately from `@swarm-deploy/uikit/plugin`.
 Import the stylesheet and register the plugin once in your entry point.
 
 ```ts
@@ -58,26 +60,9 @@ npm run check:package
 ## Release a version
 
 Update the version in `package.json` and `package-lock.json` and the installation URL above in the same PR.
-After merging, push a matching tag (for example, `v0.1.0`) on the verified commit from `main`.
+After merging, push a matching tag (for example, `v0.1.1`) on the verified commit from `main`.
 GitHub Actions checks the tag against the package version, reruns the tests and builds, and attaches the verified tarball to a new GitHub Release.
 The package stays private in `package.json` to prevent publication to the npm registry.
-
-## Use a pinned source revision
-
-For Vue applications that compile single-file components with Vite, install a GitHub archive by full commit SHA.
-Commit the resulting lockfile. No release or local checkout of the library is required.
-
-```sh
-npm install "https://codeload.github.com/swarm-deploy/uikit/tar.gz/$UIKIT_COMMIT"
-```
-
-```ts
-import { SwarmUI } from '@swarm-deploy/uikit/source/plugin'
-import { AppSelect, AppTable } from '@swarm-deploy/uikit/source'
-```
-
-Register the plugin once with `app.use(SwarmUI)`. The source plugin imports the base stylesheet.
-Keep the source package out of Vite dependency pre-bundling and inline it in Vitest so the Vue plugin compiles its components.
 
 ## Choose a component
 
