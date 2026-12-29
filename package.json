@@ -1,7 +1,9 @@
 {
   "name": "@swarm-deploy/uikit",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0",
   "private": true,
+  "license": "Apache-2.0",
+  "repository": "github:swarm-deploy/uikit",
   "description": "Vue 3 controls and PrimeVue theme for Swarm Deploy",
   "type": "module",
   "files": [
@@ -29,7 +31,8 @@
     "typecheck": "vue-tsc --noEmit",
     "build": "npm run typecheck && vite build --mode lib && vue-tsc -p tsconfig.lib.json",
     "build:demo": "npm run build && vite build",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:package": "bash scripts/check-package.sh"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
