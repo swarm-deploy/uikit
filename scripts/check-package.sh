@@ -3,7 +3,7 @@ set -euo pipefail
 
 archive=$(npm pack --silent)
 # Use the locked dependencies from npm ci, but resolve the kit from the tarball.
-consumer=$(mktemp -d ./consumer.XXXXXXXX)
+consumer=$(mktemp -d "$PWD/consumer.XXXXXXXX")
 trap 'rm -rf "$consumer"' EXIT
 kit="$consumer/node_modules/@swarm-deploy/uikit"
 mkdir -p "$kit"
