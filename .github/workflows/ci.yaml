@@ -29,6 +29,9 @@ jobs:
             exit 1
           fi
       - run: npm ci
+      - name: Report advisories for runtime dependencies
+        run: npm audit --omit=dev
+        continue-on-error: true
       - run: npm test
       - run: npm run build:demo
       - run: npm run check:package
